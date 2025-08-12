@@ -1,0 +1,39 @@
+---
+title: "CPI Analysis (Turkey) - Short Report"
+author: "Author Name"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(readr)
+library(ggplot2)
+```
+
+## Introduction
+
+This short report demonstrates how to analyze Consumer Price Index (CPI) data for Turkey. It includes data preprocessing, visualization, decomposition, and ARIMA forecasting.
+
+## Data
+
+Load the processed data:
+
+```{r}
+df <- read_csv("results/processed_cpi.csv")
+head(df)
+```
+
+## Visualizations
+
+```{r}
+p1 <- ggplot(df, aes(x = Date, y = CPI)) + geom_line() + labs(title = "CPI Time Series")
+p1
+```
+
+## Forecast
+
+```{r}
+fc <- read_csv("results/forecast_cpi.csv")
+fc
+```
